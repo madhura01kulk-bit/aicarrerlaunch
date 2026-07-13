@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brief — The AI Career Coach</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --ink-900:#14181F;
+    --ink-700:#232B38;
+    --ink-500:#4A5568;
+    --paper-100:#F6F2E9;
+    --paper-50:#FBF9F4;
+    --paper-200:#EDE6D6;
+    --brass:#B8863E;
+    --brass-dark:#93692C;
+    --sage:#4F6E52;
+    --sage-bg:#E4EBE1;
+    --redline:#AE4438;
+    --redline-bg:#F3E2DE;
+    --slate:#46617A;
+    --line: rgba(20,24,31,0.14);
+    --line-soft: rgba(246,242,233,0.16);
+    --shadow: 0 20px 50px -20px rgba(20,24,31,0.35);
+    --radius: 14px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    color:var(--ink-900);
+    background:var(--paper-100);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  h1,h2,h3,h4{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; line-height:1.08;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass-dark);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--brass-dark); display:inline-block;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 26px; border-radius:100px; font-weight:600; font-size:15px;
+    cursor:pointer; border:1px solid transparent; transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-brass{background:var(--brass); color:var(--paper-50); box-shadow:0 10px 24px -10px rgba(184,134,62,0.55);}
+  .btn-brass:hover{background:var(--brass-dark);}
+  .btn-outline-dark{border-color:rgba(255,255,255,0.35); color:var(--paper-50);}
+  .btn-outline-dark:hover{border-color:rgba(255,255,255,0.8); background:rgba(255,255,255,0.06);}
+  .btn-outline-ink{border-color:rgba(20,24,31,0.25); color:var(--ink-900);}
+  .btn-outline-ink:hover{border-color:var(--ink-900);}
+  .btn:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--brass); outline-offset:3px;}
+
+  section{padding:112px 0;}
+  @media (max-width:768px){ section{padding:72px 0;} }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(246,242,233,0.82); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding-top:18px; padding-bottom:18px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-weight:700; font-size:21px; letter-spacing:-0.01em;}
+  .logo .mark{
+    width:30px; height:30px; border-radius:7px; background:var(--ink-900);
+    color:var(--paper-100); display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:600;
+  }
+  .nav-links{display:flex; align-items:center; gap:36px;}
+  .nav-links a{font-size:14.5px; font-weight:500; color:var(--ink-700); transition:color .15s;}
+  .nav-links a:hover{color:var(--brass-dark);}
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+  .nav-cta .btn{padding:11px 22px; font-size:14px;}
+  .hamburger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px;}
+  .hamburger span{width:22px; height:2px; background:var(--ink-900); display:block;}
+
+  @media (max-width:860px){
+    .nav-links{position:fixed; top:66px; left:0; right:0; background:var(--paper-50); flex-direction:column; align-items:flex-start; gap:0; border-bottom:1px solid var(--line); max-height:0; overflow:hidden; transition:max-height .25s ease;}
+    .nav-links.open{max-height:320px;}
+    .nav-links a{width:100%; padding:16px 32px; border-top:1px solid var(--line);}
+    .hamburger{display:flex;}
+    .nav-cta .btn:first-child{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink-900); color:var(--paper-100);
+    padding:172px 0 96px;
+    position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 82% 18%, rgba(184,134,62,0.18), transparent 55%),
+      radial-gradient(circle at 8% 90%, rgba(79,110,82,0.14), transparent 45%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center; position:relative;}
+  @media (max-width:960px){ .hero-grid{grid-template-columns:1fr; gap:56px;} }
+
+  .hero h1{font-size:clamp(34px, 4.6vw, 56px); color:var(--paper-50);}
+  .hero h1 em{font-style:italic; color:var(--brass); font-weight:500;}
+  .hero p.lead{font-size:18px; color:rgba(246,242,233,0.72); max-width:480px; margin-top:22px;}
+  .hero-actions{display:flex; align-items:center; gap:16px; margin-top:34px; flex-wrap:wrap;}
+  .hero-note{margin-top:26px; font-size:13px; color:rgba(246,242,233,0.5); font-family:'JetBrains Mono', monospace;}
+
+  /* signature redline card */
+  .doc-card{
+    background:var(--paper-50); border-radius:var(--radius); padding:30px 30px 26px;
+    box-shadow:var(--shadow); position:relative; color:var(--ink-900);
+    transform:rotate(-1.2deg);
+  }
+  .doc-card .doc-head{display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:20px;}
+  .doc-head .doc-title{font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-500);}
+  .doc-head .dots{display:flex; gap:6px;}
+  .dots span{width:8px; height:8px; border-radius:50%; background:var(--line);}
+  .doc-line{font-size:14.5px; color:var(--ink-500); margin-bottom:14px;}
+  .doc-line.strike{text-decoration:line-through; text-decoration-color:var(--redline); text-decoration-thickness:1.5px; color:#8b8577; background:var(--redline-bg); display:inline-block; padding:2px 6px; border-radius:4px;}
+  .doc-line.insert{color:var(--sage); background:var(--sage-bg); display:inline-block; padding:2px 6px; border-radius:4px; font-weight:500; opacity:0; transform:translateY(4px); transition:opacity .5s ease, transform .5s ease;}
+  .doc-line.insert.show{opacity:1; transform:translateY(0);}
+  .stamp{
+    position:absolute; top:-14px; right:-10px; background:var(--brass); color:var(--paper-50);
+    font-family:'JetBrains Mono', monospace; font-size:12px; font-weight:600; letter-spacing:.04em;
+    padding:9px 14px; border-radius:8px; transform:rotate(6deg); box-shadow:0 10px 20px -8px rgba(0,0,0,0.35);
+  }
+  .doc-foot{display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding-top:16px; border-top:1px solid var(--line);}
+  .doc-foot .tag{font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--ink-500);}
+
+  /* ---------- STATS STRIP ---------- */
+  .stats{border-bottom:1px solid var(--line);}
+  .stats .wrap{display:flex; padding:44px 32px; gap:0; flex-wrap:wrap;}
+  .stat{flex:1; min-width:150px; padding:0 28px; border-left:1px solid var(--line);}
+  .stat:first-child{border-left:none; padding-left:0;}
+  .stat .num{font-family:'Fraunces', serif; font-size:34px; font-weight:600; color:var(--ink-900);}
+  .stat .lbl{font-size:13.5px; color:var(--ink-500); margin-top:4px;}
+  @media (max-width:700px){ .stat{border-left:none; border-top:1px solid var(--line); padding:20px 0 0; flex:0 0 50%;} }
+
+  /* ---------- SECTION HEADS ---------- */
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px);}
+  .section-head p{font-size:16.5px; color:var(--ink-500); margin-top:16px;}
+
+  /* ---------- STAGES ---------- */
+  .stage-row{
+    display:grid; grid-template-columns:0.6fr 1.4fr; gap:56px; align-items:center;
+    padding:56px 0; border-top:1px solid var(--line);
+  }
+  .stage-row:last-child{border-bottom:1px solid var(--line);}
+  @media (max-width:860px){ .stage-row{grid-template-columns:1fr; gap:28px;} }
+  .stage-row.reverse .stage-visual{order:2;}
+  @media (max-width:860px){ .stage-row.reverse .stage-visual{order:0;} }
+
+  .stage-label{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--brass-dark); letter-spacing:.1em; text-transform:uppercase; margin-bottom:14px;}
+  .stage-text h3{font-size:27px; margin-bottom:14px;}
+  .stage-text p{color:var(--ink-500); font-size:15.5px; margin-bottom:20px; max-width:440px;}
+  .stage-text ul li{font-size:14.5px; color:var(--ink-700); padding:9px 0 9px 24px; position:relative; border-top:1px solid var(--line);}
+  .stage-text ul li:first-child{border-top:none;}
+  .stage-text ul li::before{content:""; position:absolute; left:0; top:16px; width:7px; height:7px; border-radius:50%; background:var(--sage);}
+
+  .stage-visual{
+    background:var(--paper-50); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; min-height:220px; box-shadow:0 16px 40px -24px rgba(20,24,31,0.28);
+  }
+  .mini-doc-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;}
+  .mini-doc-head .mono{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-500);}
+
+  /* job match bars */
+  .match-row{display:flex; align-items:center; gap:12px; margin-bottom:13px;}
+  .match-row .name{font-size:13.5px; width:126px; flex-shrink:0; color:var(--ink-700);}
+  .match-track{flex:1; height:7px; background:var(--paper-200); border-radius:100px; overflow:hidden;}
+  .match-fill{height:100%; background:var(--sage); border-radius:100px;}
+  .match-row .pct{font-family:'JetBrains Mono', monospace; font-size:12px; width:40px; text-align:right; color:var(--ink-500);}
+
+  /* interview chat */
+  .chat-bubble{border-radius:10px; padding:12px 15px; font-size:13.5px; margin-bottom:10px; max-width:88%;}
+  .chat-bubble.q{background:var(--paper-200); color:var(--ink-700);}
+  .chat-bubble.a{background:var(--sage-bg); color:var(--sage); margin-left:auto;}
+  .chat-meta{font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--ink-500); margin:2px 0 12px; text-align:right;}
+
+  /* roadmap */
+  .road-step{display:flex; gap:14px; padding:12px 0; border-top:1px solid var(--line);}
+  .road-step:first-child{border-top:none;}
+  .road-dot{width:9px; height:9px; border-radius:50%; background:var(--paper-200); border:2px solid var(--brass); flex-shrink:0; margin-top:5px;}
+  .road-dot.done{background:var(--sage); border-color:var(--sage);}
+  .road-step .t{font-size:13.5px; font-weight:600; color:var(--ink-900);}
+  .road-step .d{font-size:12.5px; color:var(--ink-500); margin-top:2px;}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{background:var(--paper-50); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .how-steps{display:grid; grid-template-columns:repeat(3,1fr); gap:36px;}
+  @media (max-width:860px){ .how-steps{grid-template-columns:1fr;} }
+  .how-step{padding:30px; background:var(--paper-100); border-radius:var(--radius); border:1px solid var(--line);}
+  .how-step .idx{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--brass-dark); margin-bottom:16px;}
+  .how-step h4{font-size:19px; margin-bottom:10px;}
+  .how-step p{font-size:14.5px; color:var(--ink-500);}
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial{background:var(--ink-900); color:var(--paper-100);}
+  .letter{max-width:760px; margin:0 auto; text-align:center;}
+  .letter q{font-family:'Fraunces', serif; font-style:italic; font-size:clamp(22px,2.6vw,30px); line-height:1.5; color:var(--paper-50); display:block;}
+  .letter .who{margin-top:30px; font-family:'JetBrains Mono', monospace; font-size:13px; color:rgba(246,242,233,0.55); letter-spacing:.03em;}
+
+  /* ---------- PRICING ---------- */
+  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  @media (max-width:900px){ .pricing-grid{grid-template-columns:1fr; max-width:420px; margin:0 auto;} }
+  .price-card{background:var(--paper-50); border:1px solid var(--line); border-radius:var(--radius); padding:34px 28px; display:flex; flex-direction:column;}
+  .price-card.featured{border-color:var(--brass); box-shadow:0 24px 50px -28px rgba(184,134,62,0.5); position:relative;}
+  .price-card.featured::before{content:"MOST CHOSEN"; position:absolute; top:-13px; left:28px; background:var(--brass); color:var(--paper-50); font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.08em; padding:5px 10px; border-radius:100px;}
+  .price-card h3{font-size:20px; margin-bottom:6px;}
+  .price-card .desc{font-size:13.5px; color:var(--ink-500); margin-bottom:20px;}
+  .price-card .amount{font-family:'Fraunces', serif; font-size:38px; font-weight:600; margin-bottom:4px;}
+  .price-card .amount span{font-family:'Inter'; font-size:14px; color:var(--ink-500); font-weight:400;}
+  .price-card ul{margin:24px 0 28px; flex:1;}
+  .price-card ul li{font-size:14px; padding:8px 0 8px 22px; position:relative; border-top:1px solid var(--line); color:var(--ink-700);}
+  .price-card ul li:first-child{border-top:none;}
+  .price-card ul li::before{content:"✓"; position:absolute; left:0; color:var(--sage); font-weight:700;}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:780px; margin:0 auto;}
+  .faq-item{border-top:1px solid var(--line);}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-q{width:100%; text-align:left; background:none; border:none; cursor:pointer; padding:24px 4px; display:flex; justify-content:space-between; align-items:center; gap:20px; font-family:'Fraunces', serif; font-size:17.5px; color:var(--ink-900);}
+  .faq-q .plus{font-family:'JetBrains Mono', monospace; font-size:18px; color:var(--brass-dark); transition:transform .25s ease; flex-shrink:0;}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease;}
+  .faq-a p{padding:0 4px 24px; font-size:14.5px; color:var(--ink-500); max-width:640px;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{background:var(--ink-900); color:var(--paper-100); text-align:center;}
+  .final-cta h2{font-size:clamp(28px,4vw,42px); color:var(--paper-50); max-width:640px; margin:0 auto;}
+  .final-cta p{color:rgba(246,242,233,0.65); margin:18px auto 34px; max-width:460px;}
+  .final-cta .hero-actions{justify-content:center;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink-900); border-top:1px solid var(--line-soft); color:rgba(246,242,233,0.6); padding:64px 0 32px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:40px; padding-bottom:44px;}
+  @media (max-width:760px){ .foot-grid{grid-template-columns:repeat(2,1fr);} }
+  .foot-grid .logo{color:var(--paper-50);}
+  .foot-grid p{font-size:13.5px; margin-top:14px; max-width:240px; color:rgba(246,242,233,0.45);}
+  .foot-col h5{font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:rgba(246,242,233,0.4); margin-bottom:16px;}
+  .foot-col li{margin-bottom:11px;}
+  .foot-col a{font-size:13.5px; color:rgba(246,242,233,0.68); transition:color .15s;}
+  .foot-col a:hover{color:var(--brass);}
+  .foot-bottom{border-top:1px solid var(--line-soft); padding-top:26px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:12.5px; color:rgba(246,242,233,0.4); font-family:'JetBrains Mono', monospace;}
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    .reveal{opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo"><span class="mark">B</span>Brief</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#stages">Product</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-outline-ink" style="padding:10px 18px; font-size:14px;">Log in</a>
+      <a href="#pricing" class="btn btn-brass">Get started</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" style="color:var(--brass);">AI career coach</div>
+        <h1>The case for hiring you, <em>drafted properly.</em></h1>
+        <p class="lead">Brief turns scattered work history into a sharp resume, matched openings, rehearsed answers, and a plan to close the gap — all from one file that stays current as you grow.</p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-brass">Start your file — free</a>
+          <a href="#how" class="btn btn-outline-dark">See how it works</a>
+        </div>
+        <div class="hero-note">NO CREDIT CARD · FIRST REWRITE IN UNDER A MINUTE</div>
+      </div>
+
+      <div>
+        <div class="doc-card">
+          <div class="stamp">ATS 94/100</div>
+          <div class="doc-head">
+            <span class="doc-title">Experience — Line 4</span>
+            <div class="dots"><span></span><span></span><span></span></div>
+          </div>
+          <div class="doc-line strike">Responsible for managing the team's social channels.</div>
+          <br>
+          <div class="doc-line insert" id="insertLine">Grew organic following 340% across three channels in nine months, driving 1,200 qualified leads.</div>
+          <div class="doc-foot">
+            <span class="tag mono">rewritten by brief · 4.2s</span>
+            <span class="tag mono" style="color:var(--sage);">+ achievement, + metric</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><div class="num">38,400</div><div class="lbl">resumes rewritten this year</div></div>
+      <div class="stat"><div class="num">12,900</div><div class="lbl">mock interviews completed</div></div>
+      <div class="stat"><div class="num">61%</div><div class="lbl">more callbacks after a rewrite*</div></div>
+      <div class="stat"><div class="num">4.8/5</div><div class="lbl">average rating, 6,200 reviews</div></div>
+    </div>
+  </div>
+
+  <!-- STAGES -->
+  <section id="stages">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">The loop</div>
+        <h2>One file. Four jobs done well.</h2>
+        <p>Most tools handle one part of the search and forget the rest. Brief keeps your resume, your matches, your prep, and your plan reading from the same page — literally.</p>
+      </div>
+
+      <!-- STAGE 1: BUILD -->
+      <div class="stage-row reveal">
+        <div class="stage-text">
+          <div class="stage-label">Stage 1 — Build</div>
+          <h3>Resume Builder</h3>
+          <p>Hand over a messy resume or a LinkedIn export. Brief rewrites each line around what you actually achieved, not just what you were assigned.</p>
+          <ul>
+            <li>Rewrites vague duties into measurable outcomes</li>
+            <li>Checks formatting against real ATS parsing rules</li>
+            <li>Tailors a version to each posting in one click</li>
+          </ul>
+        </div>
+        <div class="stage-visual">
+          <div class="mini-doc-head"><span class="mono">resume_v3_product-manager.pdf</span><span class="mono" style="color:var(--sage);">SCORE 91</span></div>
+          <div class="doc-line strike" style="display:block; margin-bottom:10px;">Helped with quarterly planning process</div>
+          <div class="doc-line insert show" style="display:block;">Led quarterly planning across 4 teams, cutting cycle time from 6 weeks to 9 days</div>
+        </div>
+      </div>
+
+      <!-- STAGE 2: MATCH -->
+      <div class="stage-row reverse reveal">
+        <div class="stage-visual">
+          <div class="mini-doc-head"><span class="mono">open roles · ranked by fit</span></div>
+          <div class="match-row"><span class="name">Senior PM, Atlas Co.</span><div class="match-track"><div class="match-fill" style="width:92%;"></div></div><span class="pct">92%</span></div>
+          <div class="match-row"><span class="name">Group PM, Fernway</span><div class="match-track"><div class="match-fill" style="width:81%;"></div></div><span class="pct">81%</span></div>
+          <div class="match-row"><span class="name">PM II, Northlight</span><div class="match-track"><div class="match-fill" style="width:74%;"></div></div><span class="pct">74%</span></div>
+          <div class="match-row"><span class="name">Lead PM, Verona</span><div class="match-track"><div class="match-fill" style="width:58%;"></div></div><span class="pct">58%</span></div>
+        </div>
+        <div class="stage-text">
+          <div class="stage-label">Stage 2 — Match</div>
+          <h3>Job Matching</h3>
+          <p>Brief scores every open role against your actual skills and experience, not just keyword overlap, and flags which ones are a safe bet versus a stretch.</p>
+          <ul>
+            <li>Ranks postings by real skill and experience fit</li>
+            <li>Separates safe applications from stretch roles</li>
+            <li>Alerts you the day a strong match opens up</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- STAGE 3: PREPARE -->
+      <div class="stage-row reveal">
+        <div class="stage-text">
+          <div class="stage-label">Stage 3 — Prepare</div>
+          <h3>Interview Preparation</h3>
+          <p>Rehearse with questions pulled from the role and, where we have them, the company itself. Get direct feedback on structure, not just delivery.</p>
+          <ul>
+            <li>Role-specific and company-specific question banks</li>
+            <li>Feedback on structure, clarity, and filler words</li>
+            <li>Follow-up questions that probe like a real interviewer</li>
+          </ul>
+        </div>
+        <div class="stage-visual">
+          <div class="mini-doc-head"><span class="mono">mock interview · behavioral</span></div>
+          <div class="chat-bubble q">Tell me about a time you disagreed with a decision.</div>
+          <div class="chat-meta">your answer · 1m 42s</div>
+          <div class="chat-bubble a">Strong STAR structure. Add one concrete result to close it.</div>
+        </div>
+      </div>
+
+      <!-- STAGE 4: GROW -->
+      <div class="stage-row reverse reveal">
+        <div class="stage-visual">
+          <div class="mini-doc-head"><span class="mono">roadmap · to senior pm</span></div>
+          <div class="road-step"><div class="road-dot done"></div><div><div class="t">Own a full product line</div><div class="d">Complete — logged from your resume</div></div></div>
+          <div class="road-step"><div class="road-dot done"></div><div><div class="t">Lead cross-functional planning</div><div class="d">Complete — logged from your resume</div></div></div>
+          <div class="road-step"><div class="road-dot"></div><div><div class="t">Pricing &amp; monetization experience</div><div class="d">Gap — 3 courses suggested</div></div></div>
+          <div class="road-step"><div class="road-dot"></div><div><div class="t">Manage a direct report</div><div class="d">Gap — stretch project suggested</div></div></div>
+        </div>
+        <div class="stage-text">
+          <div class="stage-label">Stage 4 — Grow</div>
+          <h3>Career Roadmap</h3>
+          <p>See exactly what's missing between where you are and the role you want, with a realistic timeline instead of a vague five-year plan.</p>
+          <ul>
+            <li>Compares your profile against target-role requirements</li>
+            <li>Suggests specific courses, certs, and projects</li>
+            <li>Feeds every gap you close back into your resume</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Getting started</div>
+        <h2>From upload to interview-ready in one sitting</h2>
+        <p>No setup, no separate accounts for each tool. Brief works from a single profile it keeps up to date as you use it.</p>
+      </div>
+      <div class="how-steps">
+        <div class="how-step reveal">
+          <div class="idx mono">STEP 1</div>
+          <h4>Upload what you have</h4>
+          <p>A resume, a LinkedIn export, or a blank page. Brief interviews you for the details a document alone won't show.</p>
+        </div>
+        <div class="how-step reveal">
+          <div class="idx mono">STEP 2</div>
+          <h4>Set your target roles</h4>
+          <p>Tell Brief the roles, industries, and locations you're after so every match and rewrite points the same direction.</p>
+        </div>
+        <div class="how-step reveal">
+          <div class="idx mono">STEP 3</div>
+          <h4>Work your file</h4>
+          <p>Pull a tailored resume, apply to ranked matches, rehearse the interview, and follow the roadmap in between.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial">
+    <div class="wrap letter reveal">
+      <q>My old resume listed duties. Brief rewrote it around results, and the interview prep caught two weak answers I didn't know I had. I had three offers within six weeks of switching over.</q>
+      <div class="who">PRIYA N. — SENIOR PRODUCT MANAGER, HIRED VIA BRIEF</div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Pricing</div>
+        <h2>Start free. Upgrade when you're actively applying.</h2>
+        <p>Every plan keeps your file. Paid plans unlock the depth you need once you're sending applications, not just browsing.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <h3>Starter</h3>
+          <div class="desc">For exploring what a rewrite looks like</div>
+          <div class="amount">$0<span> / forever</span></div>
+          <ul>
+            <li>One resume rewrite</li>
+            <li>Basic ATS formatting check</li>
+            <li>5 ranked job matches / week</li>
+            <li>1 mock interview / month</li>
+          </ul>
+          <a href="#" class="btn btn-outline-ink">Create your file</a>
+        </div>
+
+        <div class="price-card featured reveal">
+          <h3>Pro</h3>
+          <div class="desc">For an active, focused search</div>
+          <div class="amount">$19<span> / month</span></div>
+          <ul>
+            <li>Unlimited tailored rewrites</li>
+            <li>Full ATS diagnostics &amp; keyword scoring</li>
+            <li>Unlimited ranked job matches + alerts</li>
+            <li>Unlimited mock interviews with feedback</li>
+            <li>Full career roadmap &amp; skill tracking</li>
+          </ul>
+          <a href="#" class="btn btn-brass">Start free trial</a>
+        </div>
+
+        <div class="price-card reveal">
+          <h3>Teams</h3>
+          <div class="desc">For universities, bootcamps &amp; agencies</div>
+          <div class="amount">Custom</div>
+          <ul>
+            <li>Everything in Pro, per seat</li>
+            <li>Cohort progress dashboard</li>
+            <li>Shared question banks &amp; branding</li>
+            <li>Dedicated onboarding</li>
+          </ul>
+          <a href="#" class="btn btn-outline-ink">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:var(--paper-50); border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-left:auto; margin-right:auto; text-align:center;">
+        <div class="eyebrow" style="justify-content:center;">Questions</div>
+        <h2>Before you start your file</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q"><span>Will a rewritten resume still sound like me?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Yes. Brief works from what you actually did — it restructures and quantifies, it doesn't invent achievements or swap in a generic voice. You approve every line before it's final.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Where do the job matches come from?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Live postings from major job boards and direct employer feeds, refreshed daily. You can also drop in a specific posting for a one-off match score.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Is my data kept private?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Your file is visible only to you. Nothing is shared with employers or job boards unless you actively apply or export it yourself.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q"><span>Can I cancel Pro at any time?</span><span class="plus">+</span></button>
+          <div class="faq-a"><p>Yes — monthly, no contract. Your file and its history stay on the Starter plan if you downgrade.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="wrap reveal">
+      <h2>Your next role starts with a better file.</h2>
+      <p>Free to start. Under a minute to see your first rewrite.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-brass">Start your file — free</a>
+        <a href="#how" class="btn btn-outline-dark">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="mark">B</span>Brief</a>
+        <p>The AI career coach that builds your resume, matches you to roles, rehearses your interviews, and plans your next move.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#stages">Resume Builder</a></li>
+          <li><a href="#stages">Job Matching</a></li>
+          <li><a href="#stages">Interview Prep</a></li>
+          <li><a href="#stages">Career Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 BRIEF, INC.</span>
+      <span>*BASED ON INTERNAL USER SURVEY, N=2,140</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile nav
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // faq accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // hero insert line reveal
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const el = document.getElementById('insertLine');
+      if(el) el.classList.add('show');
+    }, 500);
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
